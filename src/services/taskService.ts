@@ -7,11 +7,11 @@ const STORAGE_KEYS = {
 };
 
 export const INITIAL_CATEGORIES: CategoryOption[] = [
-  { name: 'Trabalho', color: '#0d9488', bgClass: 'bg-teal-50', textClass: 'text-teal-700' },
-  { name: 'Estudos', color: '#059669', bgClass: 'bg-emerald-50', textClass: 'text-emerald-700' },
-  { name: 'Pessoal', color: '#475569', bgClass: 'bg-slate-100', textClass: 'text-slate-700' },
-  { name: 'Saúde', color: '#e11d48', bgClass: 'bg-rose-50', textClass: 'text-rose-700' },
-  { name: 'Finanças', color: '#d97706', bgClass: 'bg-amber-50', textClass: 'text-amber-700' }
+  { name: 'Trabalho', color: '#0d9488', bg_class: 'bg-teal-50', text_class: 'text-teal-700' },
+  { name: 'Estudos', color: '#059669', bg_class: 'bg-emerald-50', text_class: 'text-emerald-700' },
+  { name: 'Pessoal', color: '#475569', bg_class: 'bg-slate-100', text_class: 'text-slate-700' },
+  { name: 'Saúde', color: '#e11d48', bg_class: 'bg-rose-50', text_class: 'text-rose-700' },
+  { name: 'Finanças', color: '#d97706', bg_class: 'bg-amber-50', text_class: 'text-amber-700' }
 ];
 
 const INITIAL_TASKS: Task[] = [
@@ -21,9 +21,9 @@ const INITIAL_TASKS: Task[] = [
     description: 'Revisar os números do Q2 e fechar a apresentação para a reunião de diretoria.',
     category: 'Trabalho',
     priority: 'Alta',
-    dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0], // Amanhã
+    due_date: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0],
     completed: false,
-    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+    created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
   },
   {
     id: 'task-2',
@@ -31,9 +31,9 @@ const INITIAL_TASKS: Task[] = [
     description: 'Ler os artigos recomendados e praticar a criação de hooks customizados.',
     category: 'Estudos',
     priority: 'Média',
-    dueDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 3 dias no futuro
+    due_date: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
     completed: false,
-    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
+    created_at: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
   },
   {
     id: 'task-3',
@@ -41,9 +41,9 @@ const INITIAL_TASKS: Task[] = [
     description: 'Exame de rotina anual marcado com o Dr. Carlos.',
     category: 'Saúde',
     priority: 'Alta',
-    dueDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // Ontem (Atrasada)
+    due_date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
     completed: false,
-    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString()
+    created_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString()
   },
   {
     id: 'task-4',
@@ -51,9 +51,9 @@ const INITIAL_TASKS: Task[] = [
     description: 'Verificar lançamentos e agendar o pagamento no app do banco.',
     category: 'Finanças',
     priority: 'Baixa',
-    dueDate: new Date().toISOString().split('T')[0], // Hoje
+    due_date: new Date().toISOString().split('T')[0],
     completed: true,
-    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
+    created_at: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
   },
   {
     id: 'task-5',
@@ -61,15 +61,15 @@ const INITIAL_TASKS: Task[] = [
     description: 'Manter o ritmo aeróbico semanal.',
     category: 'Saúde',
     priority: 'Baixa',
-    dueDate: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    due_date: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
     completed: true,
-    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
+    created_at: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
   }
 ];
 
 export const taskService = {
   // --- TAREFAS (CRUD) ---
-  
+
   getTasks(): Task[] {
     const data = localStorage.getItem(STORAGE_KEYS.TASKS);
     if (!data) {
@@ -88,15 +88,15 @@ export const taskService = {
     localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(tasks));
   },
 
-  addTask(taskData: Omit<Task, 'id' | 'createdAt' | 'completed'>): Task {
+  addTask(taskData: Omit<Task, 'id' | 'created_at' | 'completed'>): Task {
     const tasks = this.getTasks();
     const newTask: Task = {
       ...taskData,
       id: `task-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
       completed: false,
-      createdAt: new Date().toISOString()
+      created_at: new Date().toISOString()
     };
-    tasks.unshift(newTask); // Adiciona no início da lista
+    tasks.unshift(newTask);
     this.saveTasks(tasks);
     return newTask;
   },
@@ -118,7 +118,7 @@ export const taskService = {
   },
 
   // --- CATEGORIAS ---
-  
+
   getCategories(): CategoryOption[] {
     const data = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
     if (!data) {
